@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{{ action }} créer un nouvel article
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p}}
+    <button type="submit">Créer ici</button>
+</form>
+
+<h3>Les articles recents</h3>
+{% if article %} 
+<ul>
+    
+    {% for article_item in article %}
+    <li>
+        
+        <h4>
+            <a href="{% url 'detail' article_item.pk %}">Détail article : {{ article_item.titre }}</a>
+        </h4>
+            <p> par:  {{ article_item.auteur.username }}</p>
+            <p> publié le :  {{ article_item.date_creation }}</p>
+
+    </li>
+    {% endfor %}
+    </ul>
+    {% else %}
+    <p> il n'y a pas encore d'article </p>
+     <a href="{% url 'creer' %}">+Créer un Article</a>
+    {% endif %}
+
+    
+
+{% endblock %}

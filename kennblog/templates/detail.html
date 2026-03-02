@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>{{ article.titre }}</h2>
+<p><i>Publie par: {{ article.auteur.username }} le {{ article.date_creation}}</i></p>
+<hr>
+<div class="contenu">
+    {{ article.contenu }}
+</div>
+{% if user.is_authenticated and user == article.auteur %}
+    
+    <a href="{% url 'modifier' article.pk %}">modifier article</a>
+    
+    <br>
+
+    <a href="{% url 'supprimer' article.pk %}">supprimer article</a>
+  {% endif %}
+<br>
+    <a href="{% url 'accueil' %}">Accueil</a>
+
+{% endblock %}

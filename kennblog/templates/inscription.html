@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h3>Veuillez remplir les champs ci-dessous pour vous inscrire</h3>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p}}
+    <button type="submit">S'inscrire</button>
+</form>
+{% endblock %}

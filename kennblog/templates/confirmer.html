@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<p>êtes-vous sûrs de vouloir supprimer cet article ?</p>
+
+<strong> {{ article.titre }} </strong>
+
+<p>Cette action est irreversible.</p>
+
+<form method="POST">
+{% csrf_token %}
+
+<button type="submit"> OUI, supprimez !!</button>
+</form>
+
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1> Bienvenue sur N'zêmDê </h1>
+
+
+{% if user.is_authenticated %}
+
+{% else %} 
+vous n'avez pas de compte
+<a href="{% url 'inscription' %}">S'inscrire ici</a>
+{% endif %}
+
+<h2> {{ article.titre }}</h2>
+
+ <p>{{ article.contenu }}</p>
+
+{% if date_creation != article.mise_a_jour %}
+<small>Dernière modification : {{ article.mise_a_jour }}</small>
+
+{% endif %}
+
+{% endblock %}
